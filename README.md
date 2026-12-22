@@ -2,6 +2,9 @@
 
 ### Smart Parking Management System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-009688?style=for-the-badge)](https://parkspot-plus.onrender.com)
+
+> **🌐 Live Public App:** https://parkspot-plus.onrender.com  
 > **A modern full-stack parking management platform for discovering parking zones, selecting suitable slots, managing bookings, calculating charges, and monitoring parking operations.**
 
 <p align="center">
