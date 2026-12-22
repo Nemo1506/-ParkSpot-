@@ -1,13 +1,10 @@
-const getBaseUrl = () => {
-    // If running tightly on localhost (dev), use localhost.
-    // Otherwise use the public IP/Domain of the window.
-    return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-        ? 'http://localhost' 
-        : `http://${window.location.hostname}`;
-};
+const isLocalDev =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-const API_BASE_URL = `${getBaseUrl()}:3001/api`;
-const AI_PREDICT_URL = `${getBaseUrl()}:8000/predict-occupancy`;
+const API_BASE_URL = isLocalDev ? 'http://localhost:3001/api' : '/api';
+const AI_PREDICT_URL = isLocalDev
+    ? 'http://localhost:8000/predict-occupancy'
+    : '/predict-occupancy';
 
 export const login = async (email, password) => {
     const res = await fetch(`${API_BASE_URL}/login`, {

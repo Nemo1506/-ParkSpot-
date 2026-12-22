@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const port = 3001;
+const port = Number(process.env.PORT) || 3001;
 const dbPath = path.join(__dirname, 'data', 'db.json');
 
 app.use(cors());
@@ -285,6 +285,10 @@ const loadOccupancyData = () => {
 // Initial load
 loadOccupancyData();
 
+app.get('/healthz', (req, res) => {
+    res.json({ ok: true, service: 'parkspot-plus' });
+});
+
 app.get('/api/occupancy-history', (req, res) => {
     if (!occupancyCache) {
         return res.status(503).json({ success: false, message: "Data is still loading." });
@@ -292,6 +296,14 @@ app.get('/api/occupancy-history', (req, res) => {
     res.json(occupancyCache);
 });
 
-app.listen(port, () => {
-    console.log(`Smart Parking Backend listening at http://localhost:${port}`);
+const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
+if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist));
+    app.get('/{*splat}', (req, res) => {
+        res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+}
+
+app.listen(port, '0.0.0.0', () => {
+    console.log(`Smart Parking Backend listening at http://0.0.0.0:${port}`);
 });
